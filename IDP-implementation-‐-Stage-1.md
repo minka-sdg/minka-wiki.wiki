@@ -5,12 +5,16 @@
 - [omniauth-keycloak](https://github.com/ccrockett/omniauth-keycloak)
 - [omniauth-keycloak-openid](https://github.com/ayerdines/omniauth-keycloak-openid) (older)
 
+## Affected views
+
+We need to remove inputs where the email and password can be modified (such as profile edit), as the would be modified in the keycloak edit page.
+
 ## Affected models
 
 ```
 user.rb
 ```
-We will need to track in some way that in what "phase" of IDP integration it's in. In the future we will need to empty data like password related fields.
+We will need to track in some way that in what "phase" of IDP integration it's in. In the future we will need to empty data like password related fields. We need to prevent to modify email and password fields.
 
 ## Affected controllers
 
